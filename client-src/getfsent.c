@@ -516,6 +516,7 @@ is_local_fstype(
 
     return !g_str_equal(fsent->fstype, "nfs") && /* NFS */
 	   !g_str_equal(fsent->fstype, "afs") &&	/* Andrew Filesystem */
+	   !g_str_equal(fsent->fstype, "auristorfs") &&	/* AuriStor Filesystem */
 	   !g_str_equal(fsent->fstype, "swap") && /* Swap */
 	   !g_str_equal(fsent->fstype, "iso9660") && /* CDROM */
 	   !g_str_equal(fsent->fstype, "hs") && /* CDROM */
