@@ -200,7 +200,7 @@ cleanup_shm_ring(void)
 
     r = glob("AMANDA_GLOB", GLOB_NOSORT, NULL, &globbuf);
     if (r == 0) {
-	int one_day_old = time(NULL) - 60*60*24;
+	time_t one_day_old = time(NULL) - 60*60*24;
 	for (aglob = globbuf.gl_pathv; *aglob != NULL; aglob++) {
 	    if (!g_hash_table_lookup(names, *aglob)) {
 		struct stat statbuf;

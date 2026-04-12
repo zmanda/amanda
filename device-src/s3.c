@@ -731,7 +731,7 @@ rfc3339_date(
 		    waitpid(pid, NULL, 0);
 		    break;
 	    }
-	    return atoi(buf);
+	    return atoll(buf);
 	}
     }
 }

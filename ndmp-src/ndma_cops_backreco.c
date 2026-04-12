@@ -411,7 +411,7 @@ ndmca_monitor_recover (struct ndm_session *sess)
 	ndmp9_data_state	ds;
 	ndmp9_mover_state	ms;
 	char *estb;
-	int last_state_print = 0;
+	time_t last_state_print = 0;
 
 	if (ca->job.tape_tcp) {
 		return (ndmca_monitor_recover_tape_tcp(sess));
@@ -578,7 +578,7 @@ ndmca_monitor_recover_tape_tcp (struct ndm_session *sess)
 	int			count;
 	ndmp9_data_state	ds;
 	char *estb;
-	int last_state_print = 0;
+	time_t last_state_print = 0;
 
 	ndmalogf (sess, 0, 3, "Monitoring recover");
 
@@ -1060,7 +1060,7 @@ ndmca_mon_wait_for_something (struct ndm_session *sess, int max_delay_secs)
 {
 	struct ndm_control_agent *ca = &sess->control_acb;
 	int			delta, notices;
-	int			time_ref = time(0) + max_delay_secs;
+	time_t			time_ref = time(0) + max_delay_secs;
 
 	ndmalogf (sess, 0, 5, "mon_wait_for_something() entered");
 
