@@ -1130,7 +1130,7 @@ generic_calc_estimates(
 	    g_ptr_array_add(argv_ptr, g_strdup(number));
 	    dbprintf(" %s", number);
 	    g_snprintf(number, sizeof(number),
-			"%ld", (long)est->est[level].dumpsince);
+			"%lld", (long long)est->est[level].dumpsince);
 	    g_ptr_array_add(argv_ptr, g_strdup(number));
 	    dbprintf(" %s", number);
 	}

@@ -265,15 +265,15 @@ enter_record(
     if (level < 0 || level >= DUMP_LEVELS) {
 	qname = quote_string(name);
 	/* this is not allowed, but we can ignore it */
-        dbprintf(_("amandates botch: %s lev %d: new dumpdate %ld\n"),
-		  qname, level, (long) dumpdate);
+        dbprintf(_("amandates botch: %s lev %d: new dumpdate %lld\n"),
+		  qname, level, (long long) dumpdate);
 	amfree(qname);
 	return;
     } else if(dumpdate < amdp->dates[level]) {
 	qname = quote_string(name);
 	/* this is not allowed, but we can ignore it */
-        dbprintf(_("amandates botch: %s lev %d: new dumpdate %ld old %ld\n"),
-		  qname, level, (long) dumpdate, (long) amdp->dates[level]);
+        dbprintf(_("amandates botch: %s lev %d: new dumpdate %lld old %lld\n"),
+		  qname, level, (long long) dumpdate, (long long) amdp->dates[level]);
 	amfree(qname);
 	return;
     }
@@ -298,15 +298,15 @@ amandates_updateone(
     if (level < 0 || level >= DUMP_LEVELS) {
 	/* this is not allowed, but we can ignore it */
 	qname = quote_string(name);
-	dbprintf(_("amandates updateone: %s lev %d: bad level, dumpdate %ld"),
-		  name, level, (long) dumpdate);
+	dbprintf(_("amandates updateone: %s lev %d: bad level, dumpdate %lld"),
+		  name, level, (long long) dumpdate);
 	amfree(qname);
 	return;
     } else if (dumpdate < amdp->dates[level]) {
 	/* this is not allowed, but we can ignore it */
 	qname = quote_string(name);
-	dbprintf(_("amandates updateone: %s lev %d: new dumpdate %ld old %ld"),
-		  name, level, (long) dumpdate, (long) amdp->dates[level]);
+	dbprintf(_("amandates updateone: %s lev %d: new dumpdate %lld old %lld"),
+		  name, level, (long long) dumpdate, (long long) amdp->dates[level]);
 	amfree(qname);
 	return;
     }

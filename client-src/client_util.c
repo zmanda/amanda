@@ -1392,7 +1392,7 @@ run_calcsize(
     pid_t        calcpid;
     times_t      start_time;
     FILE        *dumpout = NULL;
-    int          dumpsince;
+    time_t       dumpsince;
     char        *errmsg = NULL;
     char        *line = NULL;
     amwait_t     wait_status;
@@ -1454,7 +1454,7 @@ run_calcsize(
 	}
 	g_snprintf(number, sizeof(number), "%d", level);
 	g_ptr_array_add(argv_ptr, g_strdup(number));
-	g_snprintf(number, sizeof(number), "%d", dumpsince);
+	g_snprintf(number, sizeof(number), "%lld", (long long)dumpsince);
 	g_ptr_array_add(argv_ptr, g_strdup(number));
     }
 
